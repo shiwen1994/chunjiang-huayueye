@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>春江花月夜</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 40%, #0d1b2a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "STKaiti", "KaiTi", "楷体", "楷体_GB2312", serif;
+      color: #e8d5b7;
+      overflow: hidden;
+    }
+    .bg-glow {
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .glow-1 { top: -200px; left: -100px; background: #4a90d9; }
+    .glow-2 { bottom: -200px; right: -100px; background: #d94a7b; }
+    .glow-3 { top: 50%; left: 50%; transform: translate(-50%,-50%); background: #f0e68c; width: 400px; height: 400px; opacity: 0.06; }
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      max-width: 800px;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: 0.4em;
+      margin-bottom: 0.3em;
+      text-shadow: 0 0 40px rgba(255,220,150,0.4), 0 0 80px rgba(255,220,150,0.2);
+      animation: shimmer 4s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; text-shadow: 0 0 40px rgba(255,220,150,0.4), 0 0 80px rgba(255,220,150,0.2); }
+      50% { opacity: 0.92; text-shadow: 0 0 60px rgba(255,220,150,0.6), 0 0 120px rgba(255,220,150,0.3); }
+    }
+    .poem-title {
+      font-size: 1rem;
+      letter-spacing: 0.6em;
+      color: #a89060;
+      margin-bottom: 3rem;
+      text-indent: 0.6em;
+    }
+    .poem {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      line-height: 2.4;
+      letter-spacing: 0.15em;
+      text-indent: 2em;
+      color: #c9b896;
+      animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .author {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #7a6a50;
+      letter-spacing: 0.3em;
+    }
+    .stars {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--d) ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+  <div class="stars" id="stars"></div>
+  <div class="container">
+    <h1>春江花月夜</h1>
+    <p class="poem-title">张若虚</p>
+    <div class="poem">
+      <p>春江潮水连海平，海上明月共潮生。</p>
+      <p>滟滟随波千万里，何处春江无月明！</p>
+      <p>江流宛转绕芳甸，月照花林皆似霰；</p>
+      <p>空里流霜不觉飞，汀上白沙看不见。</p>
+      <p>江天一色无纤尘，皎皎空中孤月轮。</p>
+      <p>江畔何人初见月？江月何年初照人？</p>
+      <p>人生代代无穷已，江月年年望相似；</p>
+      <p>不知江月待何人，但见长江送流水。</p>
+      <p>白云一片去悠悠，青枫浦上不胜愁。</p>
+      <p>谁家今夜扁舟子？何处相思明月楼？</p>
+      <p>可怜楼上月徘徊，应照离人妆镜台。</p>
+      <p>玉户帘中卷不去，捣衣砧上拂还来。</p>
+      <p>此时相望不相闻，愿逐月华流照君。</p>
+      <p>鸿雁长飞光不度，鱼龙潜跃水成文。</p>
+      <p>昨夜闲潭梦落花，可怜春半不还家。</p>
+      <p>江水流春去欲尽，江潭落月复西斜。</p>
+      <p>斜月沉沉藏海雾，碣石潇湘无限路。</p>
+      <p>不知乘月几人归，落月摇情满江树。</p>
+    </div>
+    <p class="author">—— 唐 · 张若虚</p>
+  </div>
+  <script>
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.setProperty('--d', (1.5 + Math.random() * 3) + 's');
+      s.style.animationDelay = Math.random() * 3 + 's';
+      starsEl.appendChild(s);
+    }
+  </script>
+</body>
+</html>
